@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  2df1b346-48fc-4c3c-afd6-8384cb61aca1:
+    build: .
+    container_name: 2df1b346-48fc-4c3c-afd6-8384cb61aca1-${BRANCH_NAME}-mcp
+    image: 2df1b346-48fc-4c3c-afd6-8384cb61aca1.${BRANCH_NAME}:${GIT_COMMIT_HASH}
+    environment:
+      - PYTHONUNBUFFERED=1
+      - BRANCH_NAME=${BRANCH_NAME}
+      - GIT_COMMIT_HASH=${GIT_COMMIT_HASH}
+    restart: unless-stopped
+    networks:
+      - ai
+
+networks:
+  ai:
+    external: true
